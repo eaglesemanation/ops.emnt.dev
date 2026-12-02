@@ -1,7 +1,7 @@
 FROM docker.io/library/golang:1.27 AS build
 ENV CGO_ENABLED=0 GOBIN=/out
 # renovate: datasource=github-releases depName=home-operations/flate
-ARG FLATE_VERSION=v0.6.5
+ARG FLATE_VERSION=v0.8.2
 RUN go install github.com/home-operations/flate/cmd/flate@${FLATE_VERSION}
 
 FROM docker.io/library/debian:trixie-slim
