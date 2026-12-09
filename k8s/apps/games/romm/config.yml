@@ -11,6 +11,25 @@ emulatorjs:
       - urls: "turn:openrelay.metered.ca:443"
         username: "openrelayproject"
         credential: "openrelayproject"
+streaming:
+    enabled: true
+    containers:
+        - protocol: webstation
+          host: /streaming
+          broker_host: http://localhost:3000
+          subfolder: /streaming
+          label: Emulation station
+          platforms:
+              snes: retroarch
+              gba: retroarch:gpsp
+              ps2:
+                  emulator: pcsx2
+                  label: PCSX2
+                  memory_card_sync: true
+              ngc:
+                  emulator: dolphin
+                  label: Dolphin
+                  memory_card_sync: true
 filesystem:
   structure:
     default: "roms/{platform}/{game}"

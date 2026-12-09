@@ -97,6 +97,33 @@ spec:
             - name: config
               mountPath: /romm/config/config.yml
               subPath: config.yml
+        - name: webstation
+          image: lscr.io/linuxserver/webstation:0.17.0-romm
+          resources:
+            requests:
+              gpu.intel.com/i915: 1
+            limits:
+              gpu.intel.com/i915: 1
+          env:
+            - name: PUID
+              value: "1000"
+            - name: PGID
+              value: "1000"
+            - name: TZ
+              value: Etc/UTC
+            - name: BROKER_SECRET
+              valueFrom:
+                secretKeyRef:
+                  key: STREAMING_BROKER_SECRET
+                  name: auth-secret
+          volumeMounts:
+            - name: dshm
+              mountPath: /dev/shm
+            - name: library
+              mountPath: /romm/library
+              readOnly: true
+            - name: webstation-config
+              mountPath: /config
       volumes:
         - name: library
           persistentVolumeClaim:
@@ -113,3 +140,10 @@ spec:
         - name: config
           configMap:
             name: romm-config
+        - name: dshm
+          emptyDir:
+            medium: Memory
+            sizeLimit: 1G
+        - name: webstation-config
+          persistentVolumeClaim:
+            claimName: webstation-config

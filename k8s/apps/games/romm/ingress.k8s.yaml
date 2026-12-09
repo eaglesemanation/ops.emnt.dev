@@ -19,3 +19,10 @@ spec:
                 name: romm
                 port:
                   name: http
+          - path: /streaming/
+            pathType: Prefix
+            backend:
+              service:
+                name: romm
+                port:
+                  name: webstation
