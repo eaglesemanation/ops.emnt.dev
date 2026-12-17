@@ -26,7 +26,7 @@ spec:
         fsGroup: 1000
       containers:
         - name: forgejo
-          image: codeberg.org/forgejo/forgejo:15.0.2-rootless
+          image: codeberg.org/forgejo/forgejo:17.0.3-rootless
           ports:
             - name: http
               containerPort: 3000
