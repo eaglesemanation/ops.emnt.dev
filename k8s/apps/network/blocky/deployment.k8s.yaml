@@ -39,7 +39,7 @@ spec:
               weight: 100
       containers:
         - name: blocky
-          image: ghcr.io/0xerr0r/blocky:v0.29.0
+          image: ghcr.io/0xerr0r/blocky:v0.38.0
           resources:
             requests:
               cpu: 10m
