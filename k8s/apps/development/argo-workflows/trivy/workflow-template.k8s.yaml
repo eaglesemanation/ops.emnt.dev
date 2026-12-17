@@ -96,7 +96,7 @@ spec:
           - name: repo
             path: /repo
       container:
-        image: ghcr.io/aquasecurity/trivy:0.76.2
+        image: ghcr.io/aquasecurity/trivy:0.77.0
         command: [sh, /scripts/scan.sh]
         env:
           - {name: REPO, value: /repo}
