@@ -105,12 +105,18 @@ spec:
             httpGet:
               path: /accounts/login/
               port: http
+              httpHeaders:
+                - name: Host
+                  value: paperless-ngx.${CLUSTER_DOMAIN}
             periodSeconds: 15
             timeoutSeconds: 5
           livenessProbe:
             httpGet:
               path: /accounts/login/
               port: http
+              httpHeaders:
+                - name: Host
+                  value: paperless-ngx.${CLUSTER_DOMAIN}
             periodSeconds: 30
             timeoutSeconds: 10
           resources:
